@@ -1,7 +1,7 @@
 class Solution {
 public:
     vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& operations) {
-        map<int,int>mpp;
+        unordered_map<int,int>mpp;
         vector<int>ans;
         int k=operations.size();
         int n=nums.size();
@@ -11,13 +11,10 @@ public:
 
         }
         for(int j=0;j<k;j++)
-        {
-            if(mpp.find(operations[j][0])!=mpp.end())
-            {   
+        { 
                 int idx=operations[j][0];
                  nums[mpp[idx]]=operations[j][1];
                  mpp[operations[j][1]]=mpp[idx];
-            }
         }
         return nums;
     }
